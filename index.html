@@ -294,7 +294,12 @@
   .day-slot .thumb{width:72px;}
   #swapList .thumb{width:60px;}
   .big-art{width:100%;max-width:340px;margin:14px auto 0;border-radius:var(--r-lg);}
-  #exOverlay .sheet{max-height:92vh;overflow-y:auto;}
+  #exOverlay{z-index:90;}
+  #exOverlay .sheet{max-height:92vh;overflow-y:auto;overscroll-behavior:contain;}
+  #exOverlay .big-art{width:min(100%,36vh);margin-left:auto;margin-right:auto;}
+  .how-steps{margin:0;padding-left:20px;} .how-steps li{margin-bottom:6px;}
+  .video-link{display:flex;margin-top:14px;text-decoration:none;}
+  #logArt,#restArt{cursor:pointer;}
   .run-art{width:min(210px,26vh);margin:0 auto 10px;border-radius:var(--r-lg);}
   #logArt{width:min(170px,20vh);}
   #logActions{position:sticky;bottom:0;background:var(--bg);z-index:2;}
@@ -479,7 +484,10 @@
     <h2 id="exName" style="font-size:22px;"></h2>
     <div id="exBadges" style="display:flex;gap:6px;margin-top:8px;flex-wrap:wrap;"></div>
     <div class="art big-art" id="exArt" role="img"></div>
-    <div class="detail-block"><div class="k">How to do it</div><div class="v" id="exCue"></div></div>
+    <div class="detail-block"><div class="k">How to do it</div><ol class="v how-steps" id="exCue"></ol></div>
+    <div class="detail-block"><div class="k">Breathing</div><div class="v" id="exBreath"></div></div>
+    <div class="detail-block"><div class="k">Avoid</div><div class="v" id="exAvoid"></div></div>
+    <a class="btn btn-ghost btn-block video-link" id="exVideo" target="_blank" rel="noopener">Watch it on YouTube</a>
     <div class="detail-block hidden" id="exModBlock"><div class="k">Modification</div><div class="v" id="exMod"></div></div>
   </div>
 </div>
@@ -1338,7 +1346,7 @@ const ART_IDS='bb-squat db-goblet kb-goblet bw-squat jump-squat bb-deadlift bb-r
 const HERO_ART={"m": ["https://d8j0ntlcm91z4.cloudfront.net/user_3J53FDk8F6uIWoMCvenDTadrMEA/hf_20261225_134003_78ce9764-5d86-455f-8bd0-676c4f34c154.7a0bef35ac4dc71386314efec1ccaa8ce9df8a00669a1e1c8aded4fb166cadc0.jpeg", "https://d8j0ntlcm91z4.cloudfront.net/user_3J53FDk8F6uIWoMCvenDTadrMEA/hf_20261225_134035_12fb4416-cb46-4b9c-bc70-f68bfc0d3daf.465344aa71e4950a7f4cfecac23ab4413972d499cc9feae995704613cd6c4b8b.jpeg", "https://d8j0ntlcm91z4.cloudfront.net/user_3J53FDk8F6uIWoMCvenDTadrMEA/hf_20261225_134037_466ee076-f5ee-4c79-a1b8-4204c4d4f84e.c19c782dbe2958af1f95b2a73af3443ef0c3480e669d022bb5184687e74a0cf8.jpeg", "https://d8j0ntlcm91z4.cloudfront.net/user_3J53FDk8F6uIWoMCvenDTadrMEA/hf_20261225_134035_b8b5ba12-0cf0-428d-a368-8e68eb765d8b.7d25caac2d0d93dd6a5885aedbcbffbb636db1e109efce590c1b997e387259bd.jpeg"], "f": ["https://d8j0ntlcm91z4.cloudfront.net/user_3J53FDk8F6uIWoMCvenDTadrMEA/hf_20261225_134004_95bf52d9-1f11-4c69-abbe-b6c3bdeb2a08.742faf8dc98878c2301edf4fe335d81a0c7c6e6d665ec5be820cb825647c23f1.jpeg", "https://d8j0ntlcm91z4.cloudfront.net/user_3J53FDk8F6uIWoMCvenDTadrMEA/hf_20261225_134036_d2416aee-605b-45e2-909c-b06c8f92087b.6317685c3c5f29b21134270673cda3dc19207399413522304e95ddff5bf84e10.jpeg", "https://d8j0ntlcm91z4.cloudfront.net/user_3J53FDk8F6uIWoMCvenDTadrMEA/hf_20261225_134038_431dbbd8-5390-476e-94f6-46018c1ba3c9.724a030ae32e7e2d1e361b2687b6d1164f03e40673a474e02ffdfb51402eea1b.jpeg", "https://d8j0ntlcm91z4.cloudfront.net/user_3J53FDk8F6uIWoMCvenDTadrMEA/hf_20261225_134034_f07ba588-ef5f-457c-be47-d94adeb82aae.1ff0a1599853e9a1a8ca3d0e2b0fcfd6e42a54e2d98f5f2486591617e5ee8e60.jpeg"]}, QUEST_ART={"body": "https://d8j0ntlcm91z4.cloudfront.net/user_3J53FDk8F6uIWoMCvenDTadrMEA/hf_20261225_134031_223d0523-7acf-4df8-8107-7ec82a38ceb0.9376603b030bd267cda931628e22429a665cda3d4d0117349b3452f9c4efaa2c.jpeg", "mind": "https://d8j0ntlcm91z4.cloudfront.net/user_3J53FDk8F6uIWoMCvenDTadrMEA/hf_20261225_134031_6482b880-ed03-4e32-823e-fea0227e9d37.841ca0f9e02e0228abfbbdd59de53a37da0a97e90c5e2b35d4ba0348e05e65aa.jpeg", "calm": "https://d8j0ntlcm91z4.cloudfront.net/user_3J53FDk8F6uIWoMCvenDTadrMEA/hf_20261225_134031_c0987adc-b330-49d0-9a94-517229cee6c4.d09d4514b410fd06bfc1f7259d9d7097f0bf067d25ef6c14f1a29109ee6fcde8.jpeg", "rest": "https://d8j0ntlcm91z4.cloudfront.net/user_3J53FDk8F6uIWoMCvenDTadrMEA/hf_20261225_134032_13a197b3-3aeb-4733-bf17-1c392771b5e1.2f7d98a5394fe5097a0c3ada321503e33a00b7b1c44ce113f48e1bde64c3629e.jpeg"};
 function artPos(id){ let i=ART_IDS.indexOf(id==='bw-squat-wu'?'bw-squat':id); if(i<0) i=3; return (i%9)/8*100+'% '+Math.floor(i/9)/7*100+'%'; }
 function artHTML(id,cls){ return `<span class="art ${cls}" style="--p:${artPos(id)}" aria-hidden="true"></span>`; }
-function setArt(elId,id){ const el=document.getElementById(elId); el.style.setProperty('--p',artPos(id)); el.classList.toggle('hidden',!hasArt(id)); }
+function setArt(elId,id){ const el=document.getElementById(elId); el.style.setProperty('--p',artPos(id)); el.dataset.ex=id; el.classList.toggle('hidden',!hasArt(id)); }
 function hasArt(id){ return id==='bw-squat-wu'||ART_IDS.includes(id); }
 
 /* ---------- quest layer ---------- */
@@ -1408,16 +1416,38 @@ function closeOverlay(id){ document.getElementById(id).classList.remove('show');
 document.querySelectorAll('[data-close]').forEach(b=>b.addEventListener('click',()=>closeOverlay(b.dataset.close)));
 document.querySelectorAll('.overlay').forEach(ov=>ov.addEventListener('click',(e)=>{if(e.target===ov) ov.classList.remove('show');}));
 
+const PUSH='Breathe in as you lower, out as you press.', PULL='Breathe out as you pull, in as you return.', LEGS='Breathe in and brace on the way down, out as you drive up.';
+const FORM_TIPS={
+ 'legs-squat':[LEGS,'Knees caving inward or heels lifting.'],
+ 'legs-hinge':[LEGS,'Rounding your lower back. Push the hips back instead of bending the spine.'],
+ 'legs-lunge':[LEGS,'Front knee collapsing inward or pushing off the back foot.'],
+ 'legs-calf':['Breathe out as you rise, in as you lower.','Bouncing. Pause at the top and lower slowly.'],
+ 'push-horizontal':[PUSH,'Elbows flaring straight out or hips sagging.'],
+ 'push-vertical':[PUSH,'Arching your lower back. Keep your ribs down.'],
+ 'push-isolation':[PUSH,'Going so heavy that your shoulders take over.'],
+ 'pull-horizontal':[PULL,'Shrugging or jerking the weight with your body.'],
+ 'pull-vertical':[PULL,'Swinging, or stopping short of a full range.'],
+ 'pull-isolation':[PULL,'Using momentum instead of the upper back.'],
+ 'shoulders-isolation':['Breathe out as you raise, in as you lower.','Swinging the weights or lifting far above shoulder height.'],
+ 'arms-biceps':['Breathe out as you curl, in as you lower.','Elbows drifting forward or swinging your torso.'],
+ 'arms-triceps':['Breathe out as you extend, in as you return.','Moving your upper arms. Only the elbows should bend.'],
+ 'core':['Keep breathing in short, controlled breaths.','Letting your lower back arch or holding your breath.']
+};
 function openExerciseDetail(id){
   const e=EX.find(x=>x.id===id); if(!e) return;
   document.getElementById('exName').textContent=e.name;
   document.getElementById('exBadges').innerHTML=`<span class="chip" style="font-family:var(--ff-mono);font-size:11px;background:var(--surface-2);padding:4px 10px;border-radius:999px;">${PATTERN_LABELS[e.pattern]}</span><span class="tier-badge tier-${e.tier}">${e.tier}</span><span class="chip" style="font-family:var(--ff-mono);font-size:11px;background:var(--surface-2);padding:4px 10px;border-radius:999px;">${e.equip.map(x=>EQUIP_LABELS[x]).join(', ')}</span>`;
-  document.getElementById('exCue').textContent=e.cue;
+  document.getElementById('exCue').innerHTML=e.cue.split(/[,;.]\s+(?:and\s+|then\s+)?|\s+—\s+/).map(x=>x.replace(/\.$/,'').trim()).filter(Boolean).map(x=>`<li>${x.charAt(0).toUpperCase()+x.slice(1)}</li>`).join('');
+  const [breath,avoid]=FORM_TIPS[e.pattern]||['Breathe steadily and never hold your breath for long.','Rushing. Move slowly and stop if anything hurts sharply.'];
+  document.getElementById('exBreath').textContent=breath;
+  document.getElementById('exAvoid').textContent=avoid;
+  document.getElementById('exVideo').href='https://www.youtube.com/results?search_query='+encodeURIComponent('how to do '+e.name+' proper form');
   const mb=document.getElementById('exModBlock');
   if(e.mod){ mb.classList.remove('hidden'); document.getElementById('exMod').textContent=e.mod; } else mb.classList.add('hidden');
   setArt('exArt',e.id); document.getElementById('exArt').setAttribute('aria-label','Illustration: '+e.name);
   openOverlay('exOverlay');
 }
+['logArt','restArt'].forEach(i=>document.getElementById(i).addEventListener('click',ev=>openExerciseDetail(ev.currentTarget.dataset.ex)));
 document.getElementById('todaySlots').addEventListener('click',ev=>{ const b=ev.target.closest('[data-id]'); if(b) openExerciseDetail(b.dataset.id); });
 
 let currentDayKey=null;
