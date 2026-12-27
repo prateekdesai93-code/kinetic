@@ -30,7 +30,8 @@
     --safe-bottom:env(safe-area-inset-bottom,0px);
   }
   *{box-sizing:border-box;-webkit-tap-highlight-color:transparent;}
-  html,body{margin:0;padding:0;height:100%;}
+  html,body{margin:0;padding:0;}
+  body{min-height:100vh;min-height:100dvh;}
   body{background:var(--bg);color:var(--text);font-family:var(--ff-body);-webkit-font-smoothing:antialiased;overflow-x:hidden;padding-bottom:calc(74px + var(--safe-bottom));}
   @media (prefers-reduced-motion:reduce){*{animation-duration:.001ms !important;transition-duration:.001ms !important;}}
   ::selection{background:var(--forge);color:#0A0E16;}
@@ -1099,7 +1100,7 @@ function startingWeight(ex){
 /* =====================================================================
    WEEKLY PLAN
 ===================================================================== */
-function autoFillWeek(){
+function fillWeek(overwrite){
   const program=PROGRAMS.find(p=>p.id===(profile.programId||'foundation'));
   const n=program.days.length;
   const startOfWeek=new Date(); startOfWeek.setDate(startOfWeek.getDate()-startOfWeek.getDay());
@@ -1108,11 +1109,16 @@ function autoFillWeek(){
   for(let i=0;i<7;i++){
     const d=new Date(startOfWeek); d.setDate(startOfWeek.getDate()+i);
     const key=localKey(d);
-    if(trainDays.includes(i) && dIdx<n){ plan[key]={programId:program.id,dayIdx:dIdx,status:'pending'}; dIdx++; if(dIdx>=n) dIdx=n-1; }
+    const keep=plan[key] && (!overwrite || plan[key].status==='done' || history.some(h=>h.date===key));
+    if(keep){ if(trainDays.includes(i) && dIdx<n-1) dIdx++; }
+    else if(trainDays.includes(i) && dIdx<n){ plan[key]={programId:program.id,dayIdx:dIdx,status:'pending'}; dIdx++; if(dIdx>=n) dIdx=n-1; }
     else plan[key]={type:'rest',status:'pending'};
   }
   save(LS.plan,plan);
-  toast(program.name+' mapped across your week.');
+}
+function autoFillWeek(){
+  fillWeek(true);
+  toast('Your week is planned.');
   renderAll();
 }
 
@@ -1229,6 +1235,7 @@ function exRowHTML(e){
    RENDERING — PLAN
 ===================================================================== */
 function renderPlan(){
+  fillWeek(false);
   const program=PROGRAMS.find(p=>p.id===(profile.programId||'foundation'));
   document.getElementById('planEyebrow').textContent=program.name+' · '+program.daysPerWeek+'x/week';
   const wrap=document.getElementById('weekList');
@@ -1431,7 +1438,7 @@ document.getElementById('dayRest').addEventListener('click',()=>{ plan[currentDa
 function openProgramPicker(){
   document.getElementById('programList').innerHTML=PROGRAMS.map((p,i)=>`${p.star&&!PROGRAMS[i-1].star?'<div style="margin-top:8px;font-weight:700;">Star-inspired</div><div style="font-size:12px;color:var(--text-dim);">Built from public reports. Not official or endorsed by these people. Start lighter than you think.</div>':''}<button class="opt-chip wide" style="text-align:left;padding:14px;" data-pid="${p.id}"><div style="font-family:var(--ff-display);font-weight:700;font-size:15px;text-transform:uppercase;">${p.name} — ${p.daysPerWeek}x/week</div><div style="font-size:12.5px;color:var(--text-dim);margin-top:4px;font-weight:400;">${p.tagline}</div></button>`).join('');
   document.querySelectorAll('#programList .opt-chip').forEach(b=>b.addEventListener('click',()=>{
-    profile.programId=b.dataset.pid; save(LS.profile,profile); Object.keys(plan).forEach(k=>{ if(k>=todayKey(0)&&plan[k].status!=='done') delete plan[k]; }); save(LS.plan,plan); closeOverlay('programOverlay'); toast('Program changed.'); renderAll();
+    profile.programId=b.dataset.pid; save(LS.profile,profile); Object.keys(plan).forEach(k=>{ if(k>=todayKey(0)&&plan[k].status!=='done') delete plan[k]; }); save(LS.plan,plan); closeOverlay('programOverlay'); fillWeek(false); toast('Program changed. Week planned.'); renderAll();
   }));
   openOverlay('programOverlay');
 }
