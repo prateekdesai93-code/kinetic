@@ -298,7 +298,6 @@
   #exOverlay .sheet{max-height:92vh;overflow-y:auto;overscroll-behavior:contain;}
   #exOverlay .big-art{width:min(100%,36vh);margin-left:auto;margin-right:auto;}
   .how-steps{margin:0;padding-left:20px;} .how-steps li{margin-bottom:6px;}
-  .video-link{display:flex;margin-top:14px;text-decoration:none;}
   #logArt,#restArt{cursor:pointer;}
   .run-art{width:min(210px,26vh);margin:0 auto 10px;border-radius:var(--r-lg);}
   #logArt{width:min(170px,20vh);}
@@ -487,7 +486,6 @@
     <div class="detail-block"><div class="k">How to do it</div><ol class="v how-steps" id="exCue"></ol></div>
     <div class="detail-block"><div class="k">Breathing</div><div class="v" id="exBreath"></div></div>
     <div class="detail-block"><div class="k">Avoid</div><div class="v" id="exAvoid"></div></div>
-    <a class="btn btn-ghost btn-block video-link" id="exVideo" target="_blank" rel="noopener">Watch it on YouTube</a>
     <div class="detail-block hidden" id="exModBlock"><div class="k">Modification</div><div class="v" id="exMod"></div></div>
   </div>
 </div>
@@ -1441,7 +1439,6 @@ function openExerciseDetail(id){
   const [breath,avoid]=FORM_TIPS[e.pattern]||['Breathe steadily and never hold your breath for long.','Rushing. Move slowly and stop if anything hurts sharply.'];
   document.getElementById('exBreath').textContent=breath;
   document.getElementById('exAvoid').textContent=avoid;
-  document.getElementById('exVideo').href='https://www.youtube.com/results?search_query='+encodeURIComponent('how to do '+e.name+' proper form');
   const mb=document.getElementById('exModBlock');
   if(e.mod){ mb.classList.remove('hidden'); document.getElementById('exMod').textContent=e.mod; } else mb.classList.add('hidden');
   setArt('exArt',e.id); document.getElementById('exArt').setAttribute('aria-label','Illustration: '+e.name);
